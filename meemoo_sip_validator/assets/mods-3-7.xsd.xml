@@ -8,48 +8,42 @@
 	<!--
 MODS: Metadata Object Description Schema. See http://www.loc.gov/standards/mods/
 
-          ****************************************************************
-         *
-         *                            MODS 3.7
-         *
-         *                           January 4, 2018
-         *
-          *****************************************************************w
+************************************************************************
+*                                                                      *
+*                               MODS 3.7                               *
+*                                                                      *
+*                           January 4, 2018                            *
+*                                                                      *
+************************************************************************
 
-***************************************************
+************************************************************************
+*   Changes in version 3.7                                             *
+************************************************************************
+1. Capability added to supply an authority for a publisher.
+2. Controlled-list restriction removed from typeOfResource so that any value may be supplied.
+3. Capability added to supply a calendar name for a date.
+4. Capability added to supply an alternative name for a name.
 
-Changes in version 3.7
-1.	Capability added to supply an authority for a publisher.
-2.	Controlled-list restriction removed from typeOfResource so that any value may be supplied.
-3.	Capability added to supply  a calendar name for a date.
-4.	Capability added to supply an alternative name for a name.
-
-***************************************************
-***************************************************
-
-
-
-     *************************************
-     Organization of this schema
-     *************************************
-
+************************************************************************
+*   Organization of this schema                                        *
+************************************************************************
 The schema has three parts:
 
-1.   Structural declarations and definitions
-2.    Elements (top level elements  and their subelements)
-3.   Auxiliary Definitions
+1. Structural declarations and definitions
+2. Elements (top level elements and their subelements)
+3. Auxiliary Definitions
 
-         ***********************************************************************
-         ***********************************************************************
-         Part 1:    Structural Declarations and Definitions
-         ***********************************************************************
-         ***********************************************************************
-- Definition of a single MODS record  and a MODS collection
+************************************************************************
+************************************************************************
+**   Part 1: Structural Declarations and Definitions                  **
+************************************************************************
+************************************************************************
+- Definition of a single MODS record and a MODS collection
 - modsGroup, listing the top level MODS elements
 
-***********************************************************************
-**      Definition of a single MODS record                           **
-**********************************************************************
+************************************************************************
+*   Definition of a single MODS record                                 *
+************************************************************************
 -->
 	<xs:element name="mods" type="modsDefinition"/>
 	<!--  -->
@@ -72,9 +66,9 @@ The schema has three parts:
 		</xs:attribute>
 	</xs:complexType>
 	<!--
-***********************************************************************
-**      Definition of a MODS collection                                **
-**********************************************************************
+************************************************************************
+*   Definition of a MODS collection                                    *
+************************************************************************
 -->
 	<xs:element name="modsCollection" type="modsCollectionDefinition"/>
 	<!-- -->
@@ -84,24 +78,22 @@ The schema has three parts:
 		</xs:sequence>
 	</xs:complexType>
 	<!--
-
-************************************************
-**      Group Definition
-***********************************************
+************************************************************************
+*   Group Definition                                                   *
+************************************************************************
 This forms the basis of the mods record definition, and also relatedItem.
 The difference between a MODS record and a relatedItem
 (as they pertain to their usage of the group definition)
 is that mods requires at least one element and relatedItem does not.
 The group definition is used by both, where relatedItem says
 minOccurs="0" and for the mods record definition minOccurs="1" (default).
-
 -->
 	<xs:group name="modsGroup">
 		<xs:choice>
-			<!--
-***********************************************************************
-**        These are the "top level" MODS elements               **
-**********************************************************************
+	<!--
+************************************************************************
+*   These are the "top level" MODS elements                            *
+************************************************************************
 -->
 			<xs:element ref="abstract"/>
 			<xs:element ref="accessCondition"/>
@@ -129,17 +121,17 @@ End list of "top level" MODS elements
 		</xs:choice>
 	</xs:group>
 	<!--
-        ***********************************************************************
-        ***********************************************************************
-       Part 2:   Elements (top level elements and their subelements)
-       ************************************************************************
-        ***********************************************************************
+************************************************************************
+************************************************************************
+**   Part 2: Elements (top level elements and their subelements)      **
+************************************************************************
+************************************************************************
 -->
 	<!--
-*********************************************
-*   Top Level Element <abstract>       *
-*********************************************
- -->
+************************************************************************
+*   Top Level Element <abstract>                                       *
+************************************************************************
+-->
 	<xs:element name="abstract" type="abstractDefinition"/>
 	<!-- -->
 	<xs:complexType name="abstractDefinition">
@@ -155,11 +147,10 @@ End list of "top level" MODS elements
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
-
-****************************************************
-*   Top Level Element <accessCondition>       *
-*****************************************************
- -->
+************************************************************************
+*   Top Level Element <accessCondition>                                *
+************************************************************************
+-->
 	<xs:element name="accessCondition" type="accessConditionDefinition"/>
 	<!-- -->
 	<xs:complexType name="accessConditionDefinition" mixed="true">
@@ -174,9 +165,9 @@ End list of "top level" MODS elements
 		</xs:complexContent>
 	</xs:complexType>
 	<!--
-****************************************************
-*   Top Level Element <classification>          *
-*****************************************************
+************************************************************************
+*   Top Level Element <classification>                                 *
+************************************************************************
 -->
 	<xs:element name="classification" type="classificationDefinition"/>
 	<!-- -->
@@ -192,10 +183,10 @@ End list of "top level" MODS elements
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
-****************************************************
-*   Top Level Element <extension>              *
-*****************************************************
- -->
+************************************************************************
+*   Top Level Element <extension>                                      *
+************************************************************************
+-->
 	<xs:element name="extension" type="extensionDefinition"/>
 	<!-- -->
 	<xs:complexType name="extensionDefinition" mixed="true">
@@ -205,9 +196,9 @@ End list of "top level" MODS elements
 		<xs:attribute name="displayLabel" type="xs:string"/>
 	</xs:complexType>
 	<!--
-****************************************************
-*   Top Level Element <genre>                    *
-*****************************************************
+************************************************************************
+*   Top Level Element <genre>                                          *
+************************************************************************
 -->
 	<xs:element name="genre" type="genreDefinition"/>
 	<!-- -->
@@ -222,9 +213,9 @@ End list of "top level" MODS elements
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
-****************************************************
-*   Top Level Element <identifier>                  *
-*****************************************************
+************************************************************************
+*   Top Level Element <identifier>                                     *
+************************************************************************
 -->
 	<xs:element name="identifier" type="identifierDefinition"/>
 	<!-- -->
@@ -240,9 +231,9 @@ End list of "top level" MODS elements
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
-****************************************************
-*   Top Level Element <language>                *
-*****************************************************
+************************************************************************
+*   Top Level Element <language>                                       *
+************************************************************************
 -->
 	<xs:element name="language" type="languageDefinition"/>
 	<!-- -->
@@ -258,9 +249,8 @@ End list of "top level" MODS elements
 		<xs:attribute name="usage" fixed="primary"/>
 	</xs:complexType>
 	<!--
-
-********   Subordinate Elements for <language>
- -->
+******** Subordinate Elements for <language> ********
+-->
 	<xs:element name="languageTerm" type="languageTermDefinition"/>
 	<!-- -->
 	<xs:complexType name="languageTermDefinition">
@@ -285,7 +275,7 @@ End list of "top level" MODS elements
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
-*****************scriptTerm ************************
+********** scriptTerm **********
 -->
 	<xs:element name="scriptTerm" type="scriptTermDefinition"/>
 	<!-- -->
@@ -297,11 +287,10 @@ End list of "top level" MODS elements
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
-
-****************************************************
-*   Top Level Element <location>                 *
-*****************************************************
- -->
+************************************************************************
+*   Top Level Element <location>                                       *
+************************************************************************
+-->
 	<xs:element name="location" type="locationDefinition"/>
 	<!-- -->
 	<xs:complexType name="locationDefinition">
@@ -317,9 +306,8 @@ End list of "top level" MODS elements
 		<xs:attribute name="altRepGroup" type="xs:string"/>
 	</xs:complexType>
 	<!--
-
-********   Subordinate Elements for <location>
- -->
+******** Subordinate Elements for <location> ********
+-->
 	<!--
 ********** physicalLocation **********
 -->
@@ -338,7 +326,7 @@ End list of "top level" MODS elements
 	<xs:element name="shelfLocator" type="stringPlusLanguage"/>
 	<!--
 ********** holdingSimple **********
- -->
+-->
 	<xs:element name="holdingSimple" type="holdingSimpleDefinition"/>
 	<!-- -->
 	<xs:complexType name="holdingSimpleDefinition">
@@ -347,8 +335,8 @@ End list of "top level" MODS elements
 		</xs:sequence>
 	</xs:complexType>
 	<!--
-**********copyInformation **********
- -->
+********** copyInformation **********
+-->
 	<xs:element name="copyInformation" type="copyInformationDefinition"/>
 	<!-- -->
 	<xs:complexType name="copyInformationDefinition">
@@ -375,8 +363,8 @@ End list of "top level" MODS elements
 		</xs:sequence>
 	</xs:complexType>
 	<!--
-**********itemIdentifier **********
- -->
+********** itemIdentifier **********
+-->
 		<xs:element name="itemIdentifier" type="itemIdentifierDefinition"/>
 			<xs:complexType name="itemIdentifierDefinition">
 				<xs:simpleContent>
@@ -386,8 +374,8 @@ End list of "top level" MODS elements
 				</xs:simpleContent>
 			</xs:complexType>
 	<!--
-**********form**********
- -->
+********** form **********
+-->
 	<xs:element name="form" type="formDefinition"/>
 	<!-- -->
 	<xs:complexType name="formDefinition">
@@ -401,8 +389,8 @@ End list of "top level" MODS elements
 	<xs:element name="subLocation" type="stringPlusLanguage"/>
 	<xs:element name="electronicLocator" type="stringPlusLanguage"/>
 	<!--
-**********enumerationAndChronology  **********
-     -->
+********** enumerationAndChronology **********
+-->
 	<xs:element name="enumerationAndChronology" type="enumerationAndChronologyDefinition"/>
 	<!-- -->
 	<xs:complexType name="enumerationAndChronologyDefinition">
@@ -421,8 +409,8 @@ End list of "top level" MODS elements
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
- ********** url  **********
-     -->
+********** url **********
+-->
 	<xs:element name="url" type="urlDefinition"/>
 	<!-- -->
 	<xs:complexType name="urlDefinition">
@@ -454,9 +442,9 @@ End list of "top level" MODS elements
 	<!-- -->
 	<xs:element name="holdingExternal" type="extensionDefinition"/>
 	<!--
-****************************************************
-*   Top Level Element <name>                 *
-*****************************************************
+************************************************************************
+*   Top Level Element <name>                                           *
+************************************************************************
 -->
 	<xs:element name="name" type="nameDefinition"/>
 	<!-- -->
@@ -527,9 +515,8 @@ Choice two.	With <etal>.
 		</xs:attribute>
 	</xs:complexType>
 	<!--
-
-********   Subordinate Elements for <name>
- -->
+******** Subordinate Elements for <name> ********
+-->
 	<!-- namePart-->
 	<xs:element name="namePart" type="namePartDefinition"/>
 	<!-- -->
@@ -558,8 +545,8 @@ Choice two.	With <etal>.
 	<xs:element name="alternativeName" type="alternativeNameDefinition"/>
 
 	<!--
-******** role *********************
-    -->
+********** role **********
+-->
 	<xs:element name="role" type="roleDefinition"/>
 	<!-- -->
 	<xs:complexType name="roleDefinition">
@@ -568,8 +555,8 @@ Choice two.	With <etal>.
 		</xs:sequence>
 	</xs:complexType>
 	<!--
-***************roleTerm ***********************
-    -->
+********** roleTerm **********
+-->
 	<xs:element name="roleTerm" type="roleTermDefinition"/>
 	<!-- -->
 	<xs:complexType name="roleTermDefinition">
@@ -580,12 +567,12 @@ Choice two.	With <etal>.
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
-********  etal  ********
+********** etal **********
 -->
 	<xs:element name="etal" type="stringPlusLanguage"/>
 	<!--
-********  alternativeName  ********
-******************** new in 3.7 ****************************
+********** alternativeName **********
+********** new in 3.7 **********
 -->
 <xs:complexType name="alternativeNameDefinition">
 
@@ -605,10 +592,9 @@ Choice two.	With <etal>.
 </xs:complexType>
 
 	<!--
-
-****************************************************
-*   Top Level Element <note>                      *
-*****************************************************
+************************************************************************
+*   Top Level Element <note>                                           *
+************************************************************************
 -->
 	<xs:element name="note" type="noteDefinition"/>
 	<!-- -->
@@ -625,10 +611,9 @@ Choice two.	With <etal>.
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
-
-****************************************************
-*   Top Level Element <originInfo>                 *
-*****************************************************
+************************************************************************
+*   Top Level Element <originInfo>                                     *
+************************************************************************
 -->
 	<xs:element name="originInfo" type="originInfoDefinition"/>
 	<!-- -->
@@ -653,11 +638,10 @@ Choice two.	With <etal>.
 		<xs:attribute name="eventType" type="xs:string"/>
 	</xs:complexType>
 	<!--
-
-********   Subordinate Elements for <originInfo>
- -->
+******** Subordinate Elements for <originInfo> ********
+-->
 	<!--
-*** place ***
+********** place **********
 -->
 	<xs:element name="place" type="placeDefinition"/>
 	<!-- -->
@@ -668,7 +652,7 @@ Choice two.	With <etal>.
 		<xs:attribute name="supplied" fixed="yes"/>
 	</xs:complexType>
 	<!--
-*** placeTerm ***
+********** placeTerm **********
 -->
 	<xs:element name="placeTerm" type="placeTermDefinition"/>
 	<!-- -->
@@ -691,12 +675,13 @@ Choice two.	With <etal>.
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
-*** publisher ***
+********** publisher **********
 -->
 	<xs:element name="publisher" type="publisherDefinition"/>
-<!--     ******************* definition changed in 3.7 *******************
-		****** in 3.6, publisher was defined as stringPlusLanguagePlusSupplied
-		****** in 3.7, the authority attributes are added
+	<!--
+********** definition changed in 3.7 **********
+in 3.6, publisher was defined as stringPlusLanguagePlusSupplied
+in 3.7, the authority attributes are added
 -->
 	<xs:complexType name="publisherDefinition">
 		<xs:simpleContent>
@@ -711,7 +696,7 @@ Choice two.	With <etal>.
 
 
 	<!--
-********** dates  **********
+********** dates **********
 -->
 	<xs:element name="dateIssued" type="dateDefinition"/>
 	<xs:element name="dateCreated" type="dateDefinition"/>
@@ -754,7 +739,7 @@ Choice two.	With <etal>.
 				</xs:attribute>
 				<xs:attribute name="keyDate" fixed="yes"/>
 				<!--
-				***********  Following attribute, @calendar, added in 3.7
+				********** Following attribute, @calendar, added in 3.7 **********
 				-->
 				<xs:attribute name="calendar" type="xs:string"/>
 <!-- -->
@@ -762,7 +747,7 @@ Choice two.	With <etal>.
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
-	********** dateOther  **********
+********** dateOther **********
 -->
 	<xs:complexType name="dateOtherDefinition">
 		<xs:simpleContent>
@@ -772,12 +757,12 @@ Choice two.	With <etal>.
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
-	********** edition **********
+********** edition **********
 -->
 	<xs:element name="edition" type="stringPlusLanguagePlusSupplied"/>
 	<!--
 ********** issuance **********
-       -->
+-->
 	<xs:element name="issuance" type="issuanceDefinition"/>
 	<!-- -->
 	<xs:simpleType name="issuanceDefinition">
@@ -791,14 +776,13 @@ Choice two.	With <etal>.
 		</xs:restriction>
 	</xs:simpleType>
 	<!--
-	********** frequency**********
+********** frequency **********
 -->
 	<xs:element name="frequency" type="stringPlusLanguagePlusAuthority"/>
 	<!--
-
-****************************************************
-*   Top Level Element <part>                       *
-*****************************************************
+************************************************************************
+*   Top Level Element <part>                                           *
+************************************************************************
 -->
 	<xs:element name="part" type="partDefinition"/>
 	<!-- -->
@@ -817,9 +801,8 @@ Choice two.	With <etal>.
 		<xs:attribute name="altRepGroup" type="xs:string"/>
 	</xs:complexType>
 	<!--
-
-********   Subordinate Elements for <part>
- -->
+******** Subordinate Elements for <part> ********
+-->
 	<!--
 ********** detail **********
 -->
@@ -855,11 +838,11 @@ Choice two.	With <etal>.
 	<xs:element name="total" type="xs:positiveInteger"/>
 	<xs:element name="list" type="stringPlusLanguage"/>
 	<!--
-***************** date ***
+********** date **********
 -->
 	<xs:element name="date" type="dateDefinition"/>
 	<!--
-***************** text ***
+********** text **********
 -->
 	<xs:element name="text">
 		<xs:complexType>
@@ -873,11 +856,10 @@ Choice two.	With <etal>.
 		</xs:complexType>
 	</xs:element>
 	<!--
-
-****************************************************
-*   Top Level Element <physicalDescription> *
-*****************************************************
- -->
+************************************************************************
+*   Top Level Element <physicalDescription>                            *
+************************************************************************
+-->
 	<xs:element name="physicalDescription" type="physicalDescriptionDefinition"/>
 	<!-- -->
 	<xs:complexType name="physicalDescriptionDefinition">
@@ -895,12 +877,11 @@ Choice two.	With <etal>.
 		<xs:attribute name="altRepGroup" type="xs:string"/>
 	</xs:complexType>
 	<!--
-
-********   Subordinate Elements for <physicalDescription>
- -->
+******** Subordinate Elements for <physicalDescription> ********
+-->
 	<!--
-**********reformattingQuality **********
- -->
+********** reformattingQuality **********
+-->
 	<xs:element name="reformattingQuality" type="reformattingQualityDefinition"/>
 	<!-- -->
 	<xs:simpleType name="reformattingQualityDefinition">
@@ -911,12 +892,12 @@ Choice two.	With <etal>.
 		</xs:restriction>
 	</xs:simpleType>
 	<!--
-**********internetMediaType **********
- -->
+********** internetMediaType **********
+-->
 	<xs:element name="internetMediaType" type="stringPlusLanguage"/>
 	<!--
 ********** extent **********
- -->
+-->
 	<xs:element name="extent">
 		<xs:complexType>
 			<xs:simpleContent>
@@ -928,7 +909,7 @@ Choice two.	With <etal>.
 	</xs:element>
 	<!--
 ********** digitalOrigin **********
- -->
+-->
 	<xs:element name="digitalOrigin" type="digitalOriginDefinition"/>
 	<!-- -->
 	<xs:simpleType name="digitalOriginDefinition">
@@ -941,7 +922,7 @@ Choice two.	With <etal>.
 	</xs:simpleType>
 	<!--
 ********** note **********
- -->
+-->
 	<xs:complexType name="physicalDescriptionNote">
 		<xs:simpleContent>
 			<xs:extension base="stringPlusLanguage">
@@ -954,11 +935,11 @@ Choice two.	With <etal>.
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
-****************************************************
-*   Top Level Element <recordInfo>              *
-*****************************************************
+************************************************************************
+*   Top Level Element <recordInfo>                                     *
+************************************************************************
 
-**********  recordInfo  **********
+********** recordInfo **********
 -->
 	<xs:element name="recordInfo" type="recordInfoDefinition"/>
 	<!-- -->
@@ -979,15 +960,14 @@ Choice two.	With <etal>.
 		<xs:attribute name="altRepGroup" type="xs:string"/>
 	</xs:complexType>
 	<!--
-
-********   Subordinate Elements for <recordInfo>
- -->
+******** Subordinate Elements for <recordInfo> ********
+-->
 	<xs:element name="recordContentSource" type="stringPlusLanguagePlusAuthority"/>
 	<xs:element name="recordCreationDate" type="dateDefinition"/>
 	<xs:element name="recordChangeDate" type="dateDefinition"/>
 	<xs:element name="recordInfoNote" type="noteDefinition"/>
 	<!--
-********** recordIdentifier
+********** recordIdentifier **********
 -->
 	<xs:element name="recordIdentifier" type="recordIdentifierDefinition"/>
 	<!-- -->
@@ -1003,12 +983,11 @@ Choice two.	With <etal>.
 	<xs:element name="recordOrigin" type="stringPlusLanguage"/>
 	<xs:element name="descriptionStandard" type="stringPlusLanguagePlusAuthority"/>
 	<!--
+************************************************************************
+*   Top Level Element <relatedItem>                                    *
+************************************************************************
 
-****************************************************
-*   Top Level Element <relatedItem>             *
-*****************************************************
-
-**********   relatedItem  **********
+********** relatedItem **********
 -->
 	<xs:element name="relatedItem" type="relatedItemDefinition"/>
 	<!-- -->
@@ -1042,10 +1021,9 @@ Choice two.	With <etal>.
 
 	</xs:complexType>
 	<!--
-
-****************************************************
-*   Top Level Element <subject>                  *
-*****************************************************
+************************************************************************
+*   Top Level Element <subject>                                        *
+************************************************************************
 -->
 	<xs:element name="subject" type="subjectDefinition"/>
 	<!-- -->
@@ -1072,15 +1050,14 @@ Choice two.	With <etal>.
 		<xs:attribute name="usage" fixed="primary"/>
 	</xs:complexType>
 	<!--
-
-********   Subordinate Elements for <subject>
- -->
+******** Subordinate Elements for <subject> ********
+-->
 	<!-- topic, geographic -->
 	<xs:element name="topic" type="stringPlusLanguagePlusAuthority"/>
 	<xs:element name="geographic" type="stringPlusLanguagePlusAuthority"/>
 	<!--
-*****************temporal  ************************
- -->
+********** temporal **********
+-->
 	<xs:element name="temporal" type="temporalDefinition"/>
 	<!-- -->
 	<xs:complexType name="temporalDefinition">
@@ -1091,7 +1068,7 @@ Choice two.	With <etal>.
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
-*****************subjectTitleInfo ************************
+********** subjectTitleInfo **********
 -->
 	<xs:complexType name="subjectTitleInfoDefinition">
 		<xs:choice minOccurs="0" maxOccurs="unbounded">
@@ -1118,7 +1095,7 @@ Choice two.	With <etal>.
 		</xs:attribute>
 	</xs:complexType>
 	<!--
-*****************subjectName ************************
+********** subjectName **********
 -->
 	<xs:complexType name="subjectNameDefinition">
 		<xs:choice minOccurs="0" maxOccurs="unbounded">
@@ -1147,7 +1124,7 @@ Choice two.	With <etal>.
 		<xs:attribute name="displayLabel" type="xs:string"/>
 	</xs:complexType>
 	<!--
- ********** geographicCode **********
+********** geographicCode **********
 -->
 	<xs:element name="geographicCode" type="geographicCodeDefinition"/>
 	<!-- -->
@@ -1192,7 +1169,9 @@ Choice two.	With <etal>.
 		<xs:attributeGroup ref="authorityAttributeGroup"/>
 	</xs:complexType>
 	<!-- -->
-		<!-- 		********** hierarchicalPart   *** auxiliary definition 	-->
+	<!--
+********** hierarchicalPart (auxiliary definition) **********
+-->
 	<xs:complexType name="hierarchicalPart">
 		<xs:simpleContent>
 			<xs:extension base="stringPlusLanguage">
@@ -1252,7 +1231,7 @@ Choice two.	With <etal>.
 	-->
 	<xs:element name="province" type="stringPlusLanguage"/>
 	<!--
- ********** cartographics **********
+********** cartographics **********
 -->
 	<xs:element name="cartographics" type="cartographicsDefinition"/>
 	<!-- -->
@@ -1274,14 +1253,14 @@ Choice two.	With <etal>.
 	<xs:element name="coordinates" type="stringPlusLanguage"/>
 	<xs:element name="cartographicExtension" type="extensionDefinition"/>
 	<!--
- ********** occupation **********
+********** occupation **********
 -->
 	<xs:element name="occupation" type="stringPlusLanguagePlusAuthority"/>
 	<!--
-****************************************************
-*   Top Level Element <tableOfContents>     *
-*****************************************************
- -->
+************************************************************************
+*   Top Level Element <tableOfContents>                                *
+************************************************************************
+-->
 	<xs:element name="tableOfContents" type="tableOfContentsDefinition"/>
 	<!-- -->
 	<xs:complexType name="tableOfContentsDefinition">
@@ -1297,11 +1276,10 @@ Choice two.	With <etal>.
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
-
-****************************************************
-*   Top Level Element <targetAudience>       *
-*****************************************************
- -->
+************************************************************************
+*   Top Level Element <targetAudience>                                 *
+************************************************************************
+-->
 	<xs:element name="targetAudience" type="targetAudienceDefinition"/>
 	<!-- -->
 	<xs:complexType name="targetAudienceDefinition">
@@ -1313,10 +1291,10 @@ Choice two.	With <etal>.
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
-****************************************************
-*   Top Level Element <titleInfo>                   *
-*****************************************************
-          -->
+************************************************************************
+*   Top Level Element <titleInfo>                                      *
+************************************************************************
+-->
 	<xs:element name="titleInfo" type="titleInfoDefinition"/>
 	<!-- -->
 	<xs:complexType name="titleInfoDefinition">
@@ -1350,16 +1328,15 @@ Choice two.	With <etal>.
 		<xs:attribute name="displayLabel" type="xs:string"/>
 	</xs:complexType>
 	<!--
-
-********   Subordinate Elements for <titleInfo>
- -->
+******** Subordinate Elements for <titleInfo> ********
+-->
 	<xs:element name="title" type="stringPlusLanguage"/>
 	<xs:element name="subTitle" type="stringPlusLanguage"/>
 	<xs:element name="partNumber" type="stringPlusLanguage"/>
 	<xs:element name="partName" type="stringPlusLanguage"/>
 	<!--
-*********  nonSort
-		-->
+********** nonSort **********
+-->
 	<xs:element name="nonSort">
 		<xs:complexType>
 			<xs:simpleContent>
@@ -1370,17 +1347,17 @@ Choice two.	With <etal>.
 		</xs:complexType>
 	</xs:element>
 	<!--
-****************************************************
-*   Top Level Element <typeOfResource>     *
-*****************************************************
- -->
+************************************************************************
+*   Top Level Element <typeOfResource>                                 *
+************************************************************************
+-->
 	<xs:element name="typeOfResource" type="typeOfResourceDefinition"/>
 	<!-- -->
 	<xs:complexType name="typeOfResourceDefinition">
 		<xs:simpleContent>
 			<xs:extension base="stringPlusLanguagePlusAuthority">
 				<!--
-					***************** definition changed in 3.7 *****************
+				********** definition changed in 3.7 **********
 				In 3.6 the base was "resourceTypeDefinition",
 				which was a controlled list.
 				In 3.7 resourceTypeDefinition is removed, so
@@ -1396,19 +1373,19 @@ Choice two.	With <etal>.
 	</xs:complexType>
 
 	<!--
-         *********************************
-         *********************************
-         Part 3:   Auxiliary definitions
-         *********************************
-         *********************************
+************************************************************************
+************************************************************************
+**   Part 3: Auxiliary definitions                                    **
+************************************************************************
+************************************************************************
 
-**********************************
-String Definitions
-**********************************
+************************************************************************
+*   String Definitions                                                 *
+************************************************************************
 -->
 	<!--
-********** stringPlusLanguage
-   -->
+********** stringPlusLanguage **********
+-->
 	<xs:complexType name="stringPlusLanguage">
 		<xs:simpleContent>
 			<xs:extension base="xs:string">
@@ -1417,8 +1394,8 @@ String Definitions
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
-************************* stringPlusLanguagePlusAuthority  *************************
- -->
+********** stringPlusLanguagePlusAuthority **********
+-->
 	<xs:complexType name="stringPlusLanguagePlusAuthority">
 		<xs:simpleContent>
 			<xs:extension base="stringPlusLanguage">
@@ -1427,8 +1404,8 @@ String Definitions
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
-************************* stringPlusLanguagePlusSupplied  *************************
- -->
+********** stringPlusLanguagePlusSupplied **********
+-->
 	<xs:complexType name="stringPlusLanguagePlusSupplied">
 		<xs:simpleContent>
 			<xs:extension base="stringPlusLanguage">
@@ -1437,13 +1414,13 @@ String Definitions
 		</xs:simpleContent>
 	</xs:complexType>
 	<!--
-**********************************
-  Attribute Group Definitions
-**********************************
+************************************************************************
+*   Attribute Group Definitions                                        *
+************************************************************************
 -->
 	<!--
- ********** authorityAttributeGroup   **********
-   -->
+********** authorityAttributeGroup **********
+-->
 	<xs:attributeGroup name="authorityAttributeGroup">
 		<!-- new in 3.4 -->
 		<xs:attribute name="authority" type="xs:string"/>
@@ -1451,7 +1428,7 @@ String Definitions
 		<xs:attribute name="valueURI" type="xs:anyURI"/>
 	</xs:attributeGroup>
 	<!--
-  ********** languageAttributeGroup   **********
+********** languageAttributeGroup **********
 -->
 	<xs:attributeGroup name="languageAttributeGroup">
 		<xs:attribute name="lang" type="xs:string"/>
@@ -1460,22 +1437,22 @@ String Definitions
 		<xs:attribute name="transliteration" type="xs:string"/>
 	</xs:attributeGroup>
 	<!--
-  ********** altFormatAttributeGroup   **********
+********** altFormatAttributeGroup **********
 -->
 	<xs:attributeGroup name="altFormatAttributeGroup">
 		<xs:attribute name="altFormat" type="xs:anyURI"/>
 		<xs:attribute name="contentType" type="xs:string"/>
 	</xs:attributeGroup>
 	<!--
-****************************************************
-  - Attribute definitions (simpleTypes)
-*****************************************************
+************************************************************************
+*   Attribute definitions (simpleTypes)                                *
+************************************************************************
 -->
 	<!--
-   ********** codeOrText
-                  ******** used by type attribute  for elements that distinguish code from text:
-                  ******** <languageTerm>, <placeTerm>, <roleTerm>, <scriptTerm>
- -->
+********** codeOrText **********
+used by type attribute for elements that distinguish code from text:
+<languageTerm>, <placeTerm>, <roleTerm>, <scriptTerm>
+-->
 	<xs:simpleType name="codeOrText">
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="code"/>
