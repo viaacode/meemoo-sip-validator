@@ -57,8 +57,6 @@ relationship_sub_types_per_object_type = {
         "has access copy",
         "has transcription copy",
         "has carrier copy",
-        "generalizes",
-        "specializes",
         "has part",
         "is part of",
     ],
