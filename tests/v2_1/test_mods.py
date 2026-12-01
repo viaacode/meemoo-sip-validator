@@ -57,11 +57,11 @@ def test_validate_mods_invalid_edtf(sip_path: Path, tmp_path: Path):
     # construct a nested date
     mods_path = edit_mods(
         sip_path,
-        "</mods:mods>",
-        "<mods:relatedItem><mods:originInfo>"
+        '<mods:relatedItem type="series">',
+        '<mods:relatedItem type="series"><mods:originInfo>'
         + '<mods:dateIssued encoding="edtf">02-08-2022</mods:dateIssued>'
         + "<mods:dateIssued>not EDTF, so not checked</mods:dateIssued>"
-        + "</mods:originInfo></mods:relatedItem></mods:mods>",
+        + "</mods:originInfo>",
     )
 
     report = validate_mods(sip_path)
