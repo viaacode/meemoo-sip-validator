@@ -1,20 +1,11 @@
 from functools import reduce
 from pathlib import Path
 
-from edtf_validate.valid_edtf import (  # pyright: ignore[reportMissingTypeStubs]
-    conformsLevel1,  # pyright: ignore[reportUnknownVariableType]
-)
-
 from ..codes import Code
 from ..models import Mods, ModsDate, ModsTopic
 from ..report import Failure, Report, RuleResult, Severity, TupleWithSource
 from .collect import collect_instances
-
-
-def is_valid_edtf(text: str) -> bool:
-    # EDTF levels 0 and 1, plus the level 2 value `XXXX-XX-XX` for a fully
-    # unknown date. MODS has no xsi:type to pick a level, unlike dc+schema.
-    return text == "XXXX-XX-XX" or conformsLevel1(text)  # pyright: ignore[reportUnknownVariableType]
+from .edtf import is_valid_edtf
 
 
 def check_edtf_values(

@@ -5,7 +5,6 @@ import pytest
 
 from meemoo_sip_validator.v2_1._core.codes import Code
 from meemoo_sip_validator.v2_1._core.descriptive.mods import (
-    is_valid_edtf,
     validate_mods,
 )
 
@@ -27,21 +26,6 @@ def edit_mods(sip_path: Path, old: str, new: str) -> Path:
     assert old in mods
     _ = mods_path.write_text(mods.replace(old, new, 1), encoding="utf-8")
     return mods_path
-
-
-@pytest.mark.parametrize(
-    "edtf_value",
-    ["1895-01-28", "1895-01", "1895/1896", "19XX", "1984?", "XXXX-XX-XX"],
-)
-def test_is_valid_edtf(edtf_value: str):
-    assert is_valid_edtf(edtf_value)
-
-
-@pytest.mark.parametrize(
-    "edtf_value", ["28-01-1895", "", "XXXX", "XXXX-XX", "1XXX", "1895-01-28 "]
-)
-def test_is_invalid_edtf(edtf_value: str):
-    assert not is_valid_edtf(edtf_value)
 
 
 @pytest.mark.parametrize("sip_path", newspaper_sip_paths, ids=newspaper_sip_names)
