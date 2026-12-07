@@ -1,26 +1,12 @@
 from functools import reduce
 from pathlib import Path
 
-from edtf_validate.valid_edtf import (  # pyright: ignore[reportMissingTypeStubs]
-    conformsLevel0,  # pyright: ignore[reportUnknownVariableType]
-    conformsLevel1,  # pyright: ignore[reportUnknownVariableType]
-)
-
 from .. import thesauri
 from ..codes import Code
 from ..models import EDTF, DCPlusSchema
 from ..report import Failure, Report, RuleResult, Severity, TupleWithSource
 from .collect import collect_instances
-
-
-def is_valid_mediahaven_edtf(edtf: EDTF) -> bool:
-    match edtf.xsi_type:
-        case "{http://id.loc.gov/datatypes/edtf/}EDTF-level0":
-            return conformsLevel0(edtf.text)  # pyright: ignore[reportUnknownVariableType]
-        case "{http://id.loc.gov/datatypes/edtf/}EDTF-level1":
-            return conformsLevel1(edtf.text)  # pyright: ignore[reportUnknownVariableType]
-        case "{http://id.loc.gov/datatypes/edtf/}EDTF-level2":
-            return edtf.text == "XXXX-XX-XX" or conformsLevel1(edtf.text)  # pyright: ignore[reportUnknownVariableType]
+from .edtf import is_valid_mediahaven_edtf
 
 
 def check_edtf_values(dc_schema: DCPlusSchema) -> RuleResult[EDTF]:
